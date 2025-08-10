@@ -16,17 +16,28 @@ function updateCompanyBranding(companyKey) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  updateKPIs();
   setupFilters();
-  createCharts(years[0], categories[0]);
+  // Initial render for default company
+  fetchKPIs(document.getElementById('companySelect').value);
+  createCharts(document.getElementById('yearFilter').value, document.getElementById('categoryFilter').value);
 
   // Company selector logic
   const companySelect = document.getElementById('companySelect');
   if (companySelect) {
     companySelect.addEventListener('change', (e) => {
       updateCompanyBranding(e.target.value);
+      fetchKPIs(e.target.value);
+      createCharts(document.getElementById('yearFilter').value, document.getElementById('categoryFilter').value);
     });
   }
+
+  // Update charts when filters change
+  document.getElementById('yearFilter').addEventListener('change', () => {
+    createCharts(document.getElementById('yearFilter').value, document.getElementById('categoryFilter').value);
+  });
+  document.getElementById('categoryFilter').addEventListener('change', () => {
+    createCharts(document.getElementById('yearFilter').value, document.getElementById('categoryFilter').value);
+  });
 });
 
 // ...existing code...
