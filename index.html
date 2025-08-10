@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business KPI Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="scripts.js"></script>
+</head>
+<body>
+  <header class="dashboard-header">
+    <div class="header-top">
+      <div class="company-name" id="companyName">Bain & Company</div>
+      <select id="companySelect" class="company-select">
+        <option value="bain">Bain & Company</option>
+        <option value="google">Google</option>
+        <option value="meta">Meta</option>
+        <option value="jpmorgan">JPMorgan</option>
+      </select>
+    </div>
+    <h1>Business KPI Dashboard</h1>
+  </header>
+  <main class="dashboard-main">
+    <section class="kpi-section">
+      <div class="kpi-card">
+        <div class="kpi-icon"><span>💰</span></div>
+        <div class="kpi-label">Total Sales</div>
+        <div class="kpi-value" id="totalSales">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><span>📈</span></div>
+        <div class="kpi-label">Profit Margin (%)</div>
+        <div class="kpi-value" id="profitMargin">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><span>👥</span></div>
+        <div class="kpi-label">Active Customers</div>
+        <div class="kpi-value" id="activeCustomers">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon"><span>🔄</span></div>
+        <div class="kpi-label">Retention Rate (%)</div>
+        <div class="kpi-value" id="retentionRate">0</div>
+      </div>
+    </section>
+    <section class="filter-section">
+      <label for="yearFilter">Year:</label>
+      <select id="yearFilter"></select>
+      <label for="categoryFilter">Category:</label>
+      <select id="categoryFilter"></select>
+    </section>
+    <section class="charts-section">
+      <div class="chart-card">
+        <h2>Monthly Sales Trend</h2>
+        <canvas id="salesChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Regional Sales Comparison</h2>
+        <canvas id="regionChart"></canvas>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
